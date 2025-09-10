@@ -1,36 +1,123 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Malta Solar Platform MVP
 
-## Getting Started
+A comprehensive solar calculator web application for Malta that analyzes roofs, calculates solar potential, captures leads, and connects users with solar installers.
 
-First, run the development server:
+## 🌞 Features
 
+- **Interactive Solar Calculator**: Step-by-step wizard to calculate solar potential
+- **Google Maps Integration**: Address input and roof area selection with satellite imagery
+- **Real-time Solar Calculations**: Using PVGIS API for accurate Malta solar data
+- **Lead Management**: Capture and manage potential customer inquiries
+- **Admin Dashboard**: Track leads, view analytics, and export data
+- **Malta-specific**: Government grants up to €10,800, local regulations, and certified REWS installers
+
+## 🛠 Tech Stack
+
+- **Framework**: Next.js 14 with App Router
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS
+- **Database**: Supabase (PostgreSQL)
+- **Maps**: Google Maps JavaScript API
+- **Solar Data**: PVGIS API (free, no API key required)
+- **Charts**: Recharts
+- **Forms**: React Hook Form with Zod validation
+- **Icons**: Lucide React
+
+## 🚀 Quick Start
+
+### Prerequisites
+
+- Node.js 18+ and npm
+- A Supabase account and project
+- A Google Maps API key with Places API and Maps JavaScript API enabled
+
+### Installation
+
+1. **Install dependencies**:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. **Set up environment variables**:
+Edit `.env.local` and add your API keys:
+```bash
+# Google Maps API Configuration
+NEXT_PUBLIC_GOOGLE_MAPS_API_KEY=your_google_maps_api_key_here
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+# Supabase Configuration
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_url_here
+NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key_here
+SUPABASE_SERVICE_ROLE_KEY=your_supabase_service_role_key_here
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+# Site Configuration
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
 
-## Learn More
+# Admin Configuration (Basic Auth for MVP)
+ADMIN_PASSWORD=changeme123
+```
 
-To learn more about Next.js, take a look at the following resources:
+3. **Set up the database**:
+- Create a new Supabase project
+- Run the SQL script in `database-schema.sql` in your Supabase SQL editor
+- This will create all required tables, policies, and sample data
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+4. **Configure Google Maps API**:
+- Create a Google Cloud Project
+- Enable Maps JavaScript API and Places API
+- Create an API key and restrict it to your domain
+- Add the API key to your environment variables
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+5. **Start the development server**:
+```bash
+npm run dev
+```
 
-## Deploy on Vercel
+6. **Open your browser**:
+Navigate to [http://localhost:3000](http://localhost:3000)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 📱 Usage
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### For Users (Solar Calculator)
+
+1. **Start Analysis**: Click "Start Free Analysis" on the homepage
+2. **Enter Address**: Type your Malta address and select from suggestions
+3. **Select Roof Area**: Draw your roof area on the satellite map
+4. **View Results**: Get instant solar calculations, savings, and environmental impact
+5. **Get Quotes**: Fill out the lead form to connect with certified installers
+
+### For Admins (Dashboard)
+
+1. **Access Admin Panel**: Navigate to `/admin`
+2. **Login**: Use the admin password (default: `changeme123`)
+3. **View Leads**: See all submitted leads with filtering and search
+4. **Manage Status**: Update lead status (new → contacted → converted/lost)
+5. **Export Data**: Download leads as CSV for external processing
+
+## 🧪 Testing
+
+Test the complete flow with these Malta addresses:
+
+- "Triq ir-Repubblika, Valletta, Malta"
+- "Triq il-Kbira, Qormi, Malta"
+- "Dawret il-Gzejjer, Gzira, Malta"
+
+## 🚢 Deployment
+
+### Vercel (Recommended)
+
+1. Connect your GitHub repository to Vercel
+2. Add environment variables in Vercel dashboard
+3. Deploy automatically on push to main branch
+
+## 🐛 Troubleshooting
+
+### Common Issues
+
+1. **Google Maps not loading**: Check API key and enabled services
+2. **Supabase connection errors**: Verify URL and keys in environment
+3. **PVGIS calculations failing**: Check network connectivity (API is free)
+4. **TypeScript errors**: Ensure all dependencies are installed
+
+---
+
+**Built with ❤️ for Malta's solar future** 🌞
